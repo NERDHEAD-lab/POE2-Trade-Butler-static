@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>POE2 Trade Butler</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css/github-markdown.min.css">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: #f6f8fa;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .markdown-body {
+            max-width: 800px;
+            width: 100%;
+            margin: 2rem auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, .1);
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            display: block;
+        }
+
+        footer {
+            padding: 1rem 0;
+            text-align: center;
+            background: #f6f8fa;
+        }
+    </style>
+</head>
+
+<body>
+    <article id="content" class="markdown-body">Loading...</article>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        const RAW_BASE =
+            "https://raw.githubusercontent.com/NERDHEAD-lab/POE2-Trade-Butler/master/";
+
+        const renderer = {
+            image({ href, title, text }) {
+                const isRelative = !/^https?:\/\//i.test(href);
+                if (isRelative) {
+                    href = RAW_BASE + href.replace(/^\.\//, "");
+                }
+                const out = `<img src="${href}" alt="${text}"${title ? ` title="${title}"` : ""} style="max-width: 100%;">`;
+                return out;
+            }
+        };
+
+        const originalImage = renderer.image;
+        renderer.html = function ({ text }) {
+            return text.replace(/<img [^>]*src=["']([^"']+)["'][^>]*>/gi, (match, src) => {
+                const isRelative = !/^https?:\/\//i.test(src);
+                if (isRelative) {
+                    const newSrc = RAW_BASE + src.replace(/^\.\//, "");
+                    return match.replace(src, newSrc).replace(/style=["'][^"']*["']/, 'style="max-width: 100%;"');
+                }
+                return match;
+            });
+        };
+
+        marked.use({ renderer });
+
+        async function loadMarkdown() {
+            const response = await fetch(
+                RAW_BASE + "README.md"
+            );
+            const text = await response.text();
+            document.getElementById("content").innerHTML = marked.parse(text, {
+                breaks: true
+            });
+        }
+
+        loadMarkdown();
+    </script>
+</body>
+
+<footer style="margin: 3rem 0; text-align: center;">
+    <a href="https://github.com/NERDHEAD-lab/POE2-Trade-Butler" target="_blank" rel="noopener noreferrer">
+        <img alt="GitHub Repo" src="https://img.shields.io/badge/GitHub-POE2--Trade--Butler-181717?logo=github">
+    </a>
+    <a href="./policy/oauth-client-privacy.html">
+        <img alt="OAuth Client Privacy Policy"
+            src="https://img.shields.io/badge/Privacy%20Policy-OAuth%20Client-0a84ff">
+    </a>
+    <a href="./policy/extension-privacy.html">
+        <img alt="Extension Privacy Policy" src="https://img.shields.io/badge/Privacy%20Policy-Extension-7c3aed">
+    </a>
+</footer>
+
+</html>
