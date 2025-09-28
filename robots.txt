@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /policy/
 
 Sitemap: https://poe2butler.nerdlab.kr/sitemap.xml

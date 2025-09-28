@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -9,7 +9,6 @@
         body {
             min-height: 100vh;
             margin: 0;
-            background: #f6f8fa;
 
             display: flex;
             flex-direction: column;
@@ -19,7 +18,6 @@
             max-width: 800px;
             width: 100%;
             margin: 2rem auto;
-            background: #fff;
             padding: 2rem;
             border-radius: 8px;
             box-shadow: 0 2px 5px rgba(0, 0, 0, .1);
@@ -34,13 +32,52 @@
         footer {
             padding: 1rem 0;
             text-align: center;
-            background: #f6f8fa;
         }
     </style>
+
+    <meta name="description" content="A Chrome extension for Path of Exile 2 trade. Manage your search history, organize favorites, and enhance trading with a convenient sidebar UI." />
+    <link rel="canonical" href="https://poe2butler.nerdlab.kr/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="POE2 Trade Butler – Search History & Favorites Manager" />
+    <meta property="og:description" content="Enhance your Path of Exile 2 trading with a sidebar for search history and favorites management." />
+    <meta property="og:url" content="https://poe2butler.nerdlab.kr/" />
+    <meta property="og:image" content="https://poe2butler.nerdlab.kr/og-cover.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="POE2 Trade Butler – Search History & Favorites Manager" />
+    <meta name="twitter:description" content="Enhance your Path of Exile 2 trading with a sidebar for search history and favorites management." />
+    <meta name="twitter:image" content="https://poe2butler.nerdlab.kr/og-cover.png" />
+
+    <meta name="keywords" content="POE2, Path of Exile 2, trade, helper, Chrome extension, search history, favorites, sidebar, NERDHEAD-lab, POE2-Trade-Butler, poe2butler" />
+
+    <meta name="author" content="NERDHEAD-lab" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="icon" href="https://poe2butler.nerdlab.kr/favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="https://poe2butler.nerdlab.kr/manifest.webmanifest" />
 </head>
 
 <body>
-    <article id="content" class="markdown-body">Loading...</article>
+    <main>
+        <article id="content" class="markdown-body">Loading...</article>
+    </main>
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "POE2 Trade Butler",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Chrome",
+            "url": "https://poe2butler.nerdlab.kr/",
+            "downloadUrl": "https://chromewebstore.google.com/detail/poe2-trade-butler/ipnemofnhodcgcplnnfekbfpmngeeocm",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@type": "Organization", "name": "NERDHEAD-lab" },
+            "image": "https://poe2butler.nerdlab.kr/og-cover.png",
+            "privacyPolicy": "https://poe2butler.nerdlab.kr/policy/extension-privacy.html"
+        }
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script>
@@ -100,3 +137,4 @@
 </footer>
 
 </html>
+
